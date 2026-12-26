@@ -1,0 +1,119 @@
+{
+  "project": "Group 06 \u2014 Handwritten Digit Canvas Recognizer",
+  "university": "Injibara University",
+  "department": "Software Engineering",
+  "course": "Machine Learning",
+  "instructor": "Wanos Guade Wolle",
+  "group_number": "06",
+  "model_name": "CNN (32-64-128)",
+  "short_name": "CNN",
+  "category": "Deep Learning",
+  "model_file": "best_model.keras",
+  "input_shape": [
+    28,
+    28,
+    1
+  ],
+  "num_classes": 10,
+  "class_labels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "architecture_details": {
+    "architecture": "Conv(32)+BN+ReLU+Pool+Drop(0.20) -> Conv(64)+BN+ReLU+Pool+Drop(0.25) -> Dense(128)+BN+ReLU+Drop(0.35) -> Dense(10, softmax)",
+    "parameters": 422314,
+    "epochs_trained": 12,
+    "batch_size": 256,
+    "optimizer": "Adam(lr=1e-3)",
+    "loss": "sparse_categorical_crossentropy"
+  },
+  "dataset": {
+    "name": "Official MNIST Handwritten Digits",
+    "citation": "LeCun, Y., Cortes, C., & Burges, C. J. (1998). The MNIST Database of Handwritten Digits.",
+    "train_samples": 54000,
+    "validation_samples": 6000,
+    "test_samples": 10000,
+    "image_size": [
+      28,
+      28
+    ],
+    "channels": 1
+  },
+  "preprocessing": {
+    "grayscale": true,
+    "polarity": "white digit on black background (auto-inverted if bright background)",
+    "noise_threshold": 15,
+    "bounding_box_crop": true,
+    "resize_box": [
+      20,
+      20
+    ],
+    "preserve_aspect_ratio": true,
+    "canvas_pad_size": [
+      28,
+      28
+    ],
+    "centering_method": "center_of_mass aligned to (13.5, 13.5)",
+    "normalization": "float32 divided by 255.0 -> range [0.0, 1.0]"
+  },
+  "test_metrics": {
+    "accuracy": 0.9926,
+    "precision_macro": 0.992686,
+    "recall_macro": 0.992503,
+    "f1_macro": 0.992581,
+    "f1_weighted": 0.992598,
+    "training_time_s": 1087.8714,
+    "inference_time_total_s": 3.1606,
+    "inference_time_ms_per_img": 0.316061,
+    "misclassified_count": 74
+  },
+  "all_model_hyperparameters": {
+    "KNN": {
+      "n_neighbors": 3,
+      "weights": "distance",
+      "metric": "euclidean",
+      "train_samples": 54000
+    },
+    "SVM": {
+      "kernel": "rbf",
+      "C": 5.0,
+      "gamma": "scale",
+      "pca_components": 50,
+      "pca_explained_variance": 0.8247,
+      "train_samples": 54000
+    },
+    "ANN": {
+      "architecture": "784 -> Dense(256)+BN+ReLU+Drop(0.30) -> Dense(128)+BN+ReLU+Drop(0.25) -> Dense(10, softmax)",
+      "parameters": 236298,
+      "epochs_trained": 19,
+      "batch_size": 256,
+      "optimizer": "Adam(lr=1e-3)",
+      "loss": "sparse_categorical_crossentropy"
+    },
+    "CNN": {
+      "architecture": "Conv(32)+BN+ReLU+Pool+Drop(0.20) -> Conv(64)+BN+ReLU+Pool+Drop(0.25) -> Dense(128)+BN+ReLU+Drop(0.35) -> Dense(10, softmax)",
+      "parameters": 422314,
+      "epochs_trained": 12,
+      "batch_size": 256,
+      "optimizer": "Adam(lr=1e-3)",
+      "loss": "sparse_categorical_crossentropy"
+    }
+  },
+  "environment": {
+    "seed": 42,
+    "python_version": "3.13.16",
+    "tensorflow_version": "2.22.1",
+    "keras_version": "3.16.0",
+    "sklearn_version": "1.10.0",
+    "numpy_version": "2.5.5",
+    "saved_at_utc": "2026-12-22T20:18:08.739093+00:00"
+  }
+}

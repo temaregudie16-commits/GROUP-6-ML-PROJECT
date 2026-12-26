@@ -1,0 +1,44 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+Include/
+Scripts/
+Lib/
+share/
+pyvenv.cfg
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Private application data
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Model and dataset temporary files
+*.h5
+*.tmp
