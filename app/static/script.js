@@ -386,13 +386,260 @@
   });
 
   // LOCAL DISPLAY PROFILE (not authentication).
-  function loadProfile(){try{const p=JSON.parse(localStorage.getItem("digitlab.profile.v1")||"{}");$("profile-name").value=p.name||"";$("profile-email").value=p.email||"";$("workspace-avatar").textContent=p.name?p.name.trim().split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase():"G6";}catch{}}
-  $("profile-save")?.addEventListener("click",()=>{
-    const name=$("profile-name").value.trim(),email=$("profile-email").value.trim();
-    if(name.length>80|| (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))){showBanner("error","Enter a valid display name and email.");return;}
-    localStorage.setItem("digitlab.profile.v1",JSON.stringify({name,email}));$("workspace-avatar").textContent=name?name.split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase():"G6";$("profile-status").textContent=`Profile saved for this browser${name?`: ${name}`:""}.`;showBanner("success","Workspace profile saved.");
+  let profilePhotoBlob = null;
+  let profilePhotoRemoveRequested = false;
+  let profilePhotoObjectUrl = null;
+
+  function openProfileDatabase() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) {
+        reject(new Error("Your browser does not support local photo storage."));
+        return;
+      }
+
+      const request = indexedDB.open("digitlab-profile-db", 1);
+
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains("profile")) {
+          db.createObjectStore("profile");
+        }
+      };
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function saveProfilePhoto(blob) {
+    const db = await openProfileDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction("profile", "readwrite");
+      transaction.objectStore("profile").put(blob, "avatar");
+      transaction.oncomplete = () => {
+        db.close();
+        resolve();
+      };
+      transaction.onerror = () => {
+        const error = transaction.error;
+        db.close();
+        reject(error);
+      };
+    });
+  }
+
+  async function getProfilePhoto() {
+    const db = await openProfileDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction("profile", "readonly");
+      const request = transaction.objectStore("profile").get("avatar");
+
+      request.onsuccess = () => {
+        const result = request.result || null;
+        db.close();
+        resolve(result);
+      };
+
+      request.onerror = () => {
+        const error = request.error;
+        db.close();
+        reject(error);
+      };
+    });
+  }
+
+  async function deleteProfilePhoto() {
+    const db = await openProfileDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction("profile", "readwrite");
+      transaction.objectStore("profile").delete("avatar");
+
+      transaction.oncomplete = () => {
+        db.close();
+        resolve();
+      };
+
+      transaction.onerror = () => {
+        const error = transaction.error;
+        db.close();
+        reject(error);
+      };
+    });
+  }
+
+  function profileInitials(name) {
+    return name
+      ? name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase()
+      : "G6";
+  }
+
+  function renderProfilePhoto(blob, name) {
+    const targets = [
+      $("profile-photo-preview"),
+      $("workspace-avatar")
+    ].filter(Boolean);
+
+    if (profilePhotoObjectUrl) {
+      URL.revokeObjectURL(profilePhotoObjectUrl);
+      profilePhotoObjectUrl = null;
+    }
+
+    const initials = profileInitials(name);
+
+    if (blob) {
+      profilePhotoObjectUrl = URL.createObjectURL(blob);
+    }
+
+    targets.forEach(target => {
+      target.replaceChildren();
+
+      if (profilePhotoObjectUrl) {
+        const image = document.createElement("img");
+        image.src = profilePhotoObjectUrl;
+        image.alt = "Profile photo";
+        image.style.width = "100%";
+        image.style.height = "100%";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "inherit";
+        target.appendChild(image);
+      } else {
+        target.textContent = initials;
+      }
+    });
+  }
+
+  async function loadProfile() {
+    try {
+      const profile = JSON.parse(
+        localStorage.getItem("digitlab.profile.v1") || "{}"
+      );
+
+      $("profile-name").value = profile.name || "";
+      $("profile-email").value = profile.email || "";
+      $("profile-bio").value = profile.bio || "";
+
+      $("profile-display-name").textContent = profile.name || "Your Name";
+      $("profile-display-email").textContent =
+        profile.email || "Add your email address";
+
+      profilePhotoBlob = await getProfilePhoto();
+      profilePhotoRemoveRequested = false;
+      renderProfilePhoto(profilePhotoBlob, profile.name || "");
+
+    } catch (error) {
+      console.error("Profile loading failed:", error);
+      $("profile-status").textContent =
+        "Unable to load the saved profile or photo.";
+    }
+  }
+
+  $("profile-photo-input")?.addEventListener("change", event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const supportedTypes = ["image/jpeg", "image/png"];
+
+    if (!supportedTypes.includes(file.type)) {
+      showBanner("error", "Please select a JPG, JPEG or PNG image.");
+      event.target.value = "";
+      return;
+    }
+
+    profilePhotoBlob = file;
+    profilePhotoRemoveRequested = false;
+
+    const previewUrl = URL.createObjectURL(file);
+    const preview = $("profile-photo-preview");
+
+    if (preview) {
+      preview.replaceChildren();
+      const image = document.createElement("img");
+      image.src = previewUrl;
+      image.alt = "Selected profile photo preview";
+      image.style.width = "100%";
+      image.style.height = "100%";
+      image.style.objectFit = "cover";
+      image.style.borderRadius = "inherit";
+      preview.appendChild(image);
+    }
+
+    $("profile-status").textContent =
+      "Photo preview ready. Select Save Profile Changes to store it.";
   });
 
+  $("profile-remove-photo")?.addEventListener("click", () => {
+    profilePhotoBlob = null;
+    profilePhotoRemoveRequested = true;
+
+    const input = $("profile-photo-input");
+    if (input) input.value = "";
+
+    renderProfilePhoto(null, $("profile-name").value.trim());
+    $("profile-status").textContent =
+      "Photo removal selected. Save your profile to confirm.";
+  });
+
+  $("profile-save")?.addEventListener("click", async () => {
+    const name = $("profile-name").value.trim();
+    const email = $("profile-email").value.trim();
+    const bio = $("profile-bio").value.trim();
+
+    if (
+      name.length > 80 ||
+      bio.length > 300 ||
+      (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    ) {
+      showBanner("error", "Please enter a valid name, email and bio.");
+      return;
+    }
+
+    const saveButton = $("profile-save");
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+      if (profilePhotoRemoveRequested) {
+        await deleteProfilePhoto();
+      } else if (profilePhotoBlob) {
+        await saveProfilePhoto(profilePhotoBlob);
+      }
+
+      const profile = { name, email, bio };
+      localStorage.setItem("digitlab.profile.v1", JSON.stringify(profile));
+
+      profilePhotoBlob = profilePhotoRemoveRequested
+        ? null
+        : profilePhotoBlob;
+
+      profilePhotoRemoveRequested = false;
+
+      $("profile-display-name").textContent = name || "Your Name";
+      $("profile-display-email").textContent =
+        email || "Add your email address";
+
+      renderProfilePhoto(profilePhotoBlob, name);
+
+      $("profile-status").textContent =
+        "Profile saved successfully in this browser.";
+
+      showBanner("success", "Workspace profile saved.");
+
+    } catch (error) {
+      console.error("Profile save failed:", error);
+      showBanner(
+        "error",
+        "Could not save the profile photo. Browser storage may be full or unavailable."
+      );
+      $("profile-status").textContent =
+        "Save failed. Try a smaller image or check browser storage.";
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Profile Changes";
+    }
+  });
   $("predict-btn").addEventListener("click",predictDigit);
   document.addEventListener("keydown",(event)=>{
     const tag=event.target?.tagName?.toLowerCase();

@@ -1,279 +1,1647 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Group 06 Handwritten Digit Recognition — an MNIST-powered machine learning project at Injibara University.">
-  <title>DigitLab | Handwritten Digit Recognition — Group 06</title>
-  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#overview" data-page="overview">
-        <span class="brand-mark">D<span>.</span></span>
-        <span class="brand-copy"><strong>DigitLab</strong><small>GROUP 06 · INU</small></span>
-      </a>
-      <div class="side-caption">WORKSPACE</div>
-      <nav class="side-nav" aria-label="Main navigation">
-        <button class="nav-link active" data-page="overview"><span class="nav-icon">⌂</span> Overview</button>
-        <button class="nav-link" data-page="studio"><span class="nav-icon">✎</span> Recognition Studio</button>
-        <button class="nav-link" data-page="batch"><span class="nav-icon">▤</span> Batch Recognition</button>
-        <button class="nav-link" data-page="processing"><span class="nav-icon">⌗</span> Image Processing Lab</button>
-        <button class="nav-link" data-page="analytics"><span class="nav-icon">▥</span> Analytics Dashboard</button>
-        <button class="nav-link" data-page="history"><span class="nav-icon">◷</span> Prediction History <span class="nav-count" id="history-count">0</span></button>
-        <div class="side-caption">RESEARCH</div>
-        <button class="nav-link" data-page="performance"><span class="nav-icon">▥</span> Model Performance</button>
-        <button class="nav-link" data-page="dataset"><span class="nav-icon">▦</span> Dataset Explorer</button>
-        <button class="nav-link" data-page="monitoring"><span class="nav-icon">◉</span> Model Monitoring</button>
-        <button class="nav-link" data-page="practice"><span class="nav-icon">✧</span> AI Practice Mode</button>
-        <div class="side-caption">PROJECT</div>
-        <button class="nav-link" data-page="reports"><span class="nav-icon">▧</span> Reports & Export</button>
-        <button class="nav-link" data-page="profile"><span class="nav-icon">◉</span> Workspace Profile</button>
-        <button class="nav-link" data-page="about"><span class="nav-icon">ⓘ</span> About Project</button>
-        <button class="nav-link" data-page="contact"><span class="nav-icon">✉</span> Contact</button>
-        <button class="nav-link" data-page="docs"><span class="nav-icon">▤</span> Documentation</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="model-mini"><span class="live-dot"></span><div><strong>Model operational</strong><small>{{ metadata.short_name if metadata else 'CNN' }} · 28×28 input</small></div></div>
-        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
-        <div class="university-mark">INJIBARA UNIVERSITY<br><span>College of Engineering & Technology</span></div>
-      </div>
-    </aside>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta
+      name="description"
+      content="Group 06 Handwritten Digit Recognition — an MNIST-powered machine learning project at Injibara University."
+    />
+    <title>DigitLab | Handwritten Digit Recognition</title>
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='favicon.svg') }}"
+      type="image/svg+xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" data-page="overview">
+          <span class="brand-mark">D<span>.</span></span>
+          <span class="brand-copy"><strong>DigitLab</strong></span>
+        </a>
+        <div class="side-caption">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="overview">
+            <span class="nav-icon">⌂</span> Overview
+          </button>
+          <button class="nav-link" data-page="studio">
+            <span class="nav-icon">✎</span> Recognition Studio
+          </button>
+          <button class="nav-link" data-page="batch">
+            <span class="nav-icon">▦</span> Batch Recognition
+          </button>
+          <button class="nav-link" data-page="processing">
+            <span class="nav-icon">◈</span> Image Processing Lab
+          </button>
+          <button class="nav-link" data-page="analytics">
+            <span class="nav-icon">▥</span> Analytics Dashboard
+          </button>
+          <button class="nav-link" data-page="history">
+            <span class="nav-icon">◷</span> Prediction History
+            <span class="nav-count" id="history-count">0</span>
+          </button>
+          <div class="side-caption">RESEARCH</div>
+          <button class="nav-link" data-page="performance">
+            <span class="nav-icon">↗</span> Model Performance
+          </button>
+          <button class="nav-link" data-page="dataset">
+            <span class="nav-icon">▤</span> Dataset Explorer
+          </button>
+          <button class="nav-link" data-page="monitoring">
+            <span class="nav-icon">◉</span> Model Monitoring
+          </button>
+          <button class="nav-link" data-page="practice">
+            <span class="nav-icon">✧</span> AI Practice Mode
+          </button>
+          <div class="side-caption">PROJECT</div>
+          <button class="nav-link" data-page="reports">
+            <span class="nav-icon">▧</span> Reports & Export
+          </button>
+          <button class="nav-link" data-page="profile">
+            <span class="nav-icon">♙</span> Workspace Profile
+          </button>
+          <button class="nav-link" data-page="about">
+            <span class="nav-icon">ⓘ</span> About Project
+          </button>
+          <button class="nav-link" data-page="contact">
+            <span class="nav-icon">✉</span> Contact
+          </button>
+          <button class="nav-link" data-page="docs">
+            <span class="nav-icon">▣</span> Documentation
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="model-mini">
+            <span class="live-dot"></span>
+            <div>
+              <strong>Model operational</strong
+              ><small>Recognition system ready</small
+              >
+            </div>
+          </div>
+          <button class="nav-link" data-page="settings">
+            <span class="nav-icon">⚙</span> Settings
+          </button>
+          <div class="university-mark">
+            INJIBARA UNIVERSITY<br /><span
+              >College of Engineering & Technology</span
+            >
+          </div>
+        </div>
+      </aside>
 
-    <main class="main-area">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
-        <div class="breadcrumb"><span>DigitLab</span><b>/</b><strong id="page-heading">Overview</strong></div>
-        <div class="topbar-actions"><span class="semester-tag">MACHINE LEARNING PROJECT</span><button class="icon-button" id="theme-toggle" title="Toggle appearance" aria-label="Toggle appearance">◐</button><div class="avatar" id="workspace-avatar">G6</div></div>
-      </header>
+      <main class="main-area">
+        <header class="topbar">
+          <button
+            class="mobile-menu"
+            id="mobile-menu"
+            aria-label="Open navigation"
+          >
+            ☰
+          </button>
+          <div class="breadcrumb">
+            <span>DigitLab</span><b>/</b
+            ><strong id="page-heading">Overview</strong>
+          </div>
+          <div class="topbar-actions">
+            <button
+              class="icon-button"
+              id="theme-toggle"
+              title="Toggle appearance"
+              aria-label="Toggle appearance"
+            >
+              ◐
+            </button>
+            <div class="avatar" id="workspace-avatar">D</div>
+          </div>
+        </header>
 
-      <div class="content-wrap">
-        <div id="error-banner" class="alert alert-error hidden" role="alert"><span id="error-text"></span><button id="error-dismiss" aria-label="Dismiss">×</button></div>
-        <div id="success-banner" class="alert alert-success hidden" role="status"></div>
+        <div class="content-wrap">
+          <div id="error-banner" class="alert alert-error hidden" role="alert">
+            <span id="error-text"></span
+            ><button id="error-dismiss" aria-label="Dismiss">×</button>
+          </div>
+          <div
+            id="success-banner"
+            class="alert alert-success hidden"
+            role="status"
+          ></div>
 
-        <!-- OVERVIEW -->
-        <section class="page active" id="page-overview">
-          <div class="welcome-row">
-            <div><p class="eyebrow">INJIBARA UNIVERSITY · SOFTWARE ENGINEERING</p><h1>Handwritten Digit <span>Recognition</span></h1><p class="lead">An interactive machine learning laboratory for recognizing handwritten digits from 0 to 9.</p></div>
-            <button class="primary-btn" data-go="studio"> <span>✎</span> Open Recognition Studio</button>
-          </div>
-          <div class="hero-panel">
-            <div class="hero-copy"><span class="overline">GROUP 06 · RESEARCH PROJECT</span><h2>Turning handwritten<br>digits into <em>intelligence.</em></h2><p>Explore a complete workflow — from drawing a digit to neural-network inference and experimental model evaluation.</p><button class="text-btn" data-go="about">Explore the project <span>→</span></button></div>
-            <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="digit-cloud"><span>8</span><i>3</i><b>7</b><small>0</small><strong>5</strong><em>2</em></div><div class="art-chip">CNN · 99.26%</div></div>
-          </div>
-          <div class="metric-grid">
-            <article class="metric-card"><div class="metric-top"><span>TEST ACCURACY</span><span class="metric-icon purple">◎</span></div><strong>{{ "%.2f"|format((metadata.test_metrics.accuracy if metadata and metadata.test_metrics else 0) * 100) }}<small>%</small></strong><p>Held-out MNIST test set</p></article>
-            <article class="metric-card"><div class="metric-top"><span>TRAINING IMAGES</span><span class="metric-icon blue">▦</span></div><strong>54,000</strong><p>Stratified training split</p></article>
-            <article class="metric-card"><div class="metric-top"><span>MODEL CLASSES</span><span class="metric-icon teal">⌗</span></div><strong>10</strong><p>Digit categories · 0–9</p></article>
-            <article class="metric-card"><div class="metric-top"><span>MODELS EVALUATED</span><span class="metric-icon orange">◫</span></div><strong>04</strong><p>KNN · SVM · ANN · CNN</p></article>
-          </div>
-          <div class="section-heading"><div><p class="eyebrow">GET STARTED</p><h2>Explore the workspace</h2></div></div>
-          <div class="quick-grid">
-            <button class="quick-card" data-go="studio"><span class="quick-icon blue">✎</span><strong>Recognition Studio</strong><small>Draw or upload a digit and run a live CNN prediction.</small><b>Open studio →</b></button>
-            <button class="quick-card" data-go="analytics"><span class="quick-icon purple">▥</span><strong>Analytics Dashboard</strong><small>Explore your browser-local prediction activity and confidence.</small><b>View analytics →</b></button>
-            <button class="quick-card" data-go="batch"><span class="quick-icon teal">▤</span><strong>Batch Recognition</strong><small>Classify up to ten images in one request.</small><b>Run a batch →</b></button>
-            <button class="quick-card" data-go="performance"><span class="quick-icon purple">◫</span><strong>Research Results</strong><small>Review measured metrics, training curves and confusion matrices.</small><b>View performance →</b></button>
-            <button class="quick-card" data-go="monitoring"><span class="quick-icon blue">◉</span><strong>Model Monitoring</strong><small>Check the live Flask service and loaded model environment.</small><b>Check status →</b></button>
-          </div>
-          <div class="two-column">
-            <article class="surface-card"><div class="card-heading"><div><p class="eyebrow">DEPLOYED MODEL</p><h3>{{ metadata.model_name if metadata else 'CNN (32-64-128)' }}</h3></div><span class="status-badge"><i></i> Ready</span></div><p class="muted">Convolutional neural network selected for the deployed recognition workflow.</p><div class="model-facts"><div><small>Input tensor</small><b>28 × 28 × 1</b></div><div><small>Parameters</small><b>422,314</b></div><div><small>Inference</small><b>0.3161 ms / image</b></div></div></article>
-            <article class="surface-card"><p class="eyebrow">PROJECT INFORMATION</p><h3>Machine Learning · Group 06</h3><p class="muted">Department of Software Engineering<br>College of Engineering and Technology<br>Injibara University</p><button class="subtle-btn" data-go="about">Project overview →</button></article>
-          </div>
-        </section>
-
-        <!-- RECOGNITION STUDIO -->
-        <section class="page" id="page-studio">
-          <div class="page-intro"><p class="eyebrow">INTERACTIVE INFERENCE</p><h1>Recognition Studio</h1><p class="lead">Draw a single digit or upload an image. The trained CNN will process it using the project's MNIST-aligned preprocessing pipeline.</p></div>
-          <div class="studio-grid">
-            <article class="surface-card drawing-card">
-              <div class="card-heading"><div><h2>Drawing canvas</h2><p class="muted">Use your mouse, trackpad or touchscreen.</p></div><span class="canvas-state" id="canvas-state">● Empty</span></div>
-              <div class="canvas-stage"><canvas id="digit-canvas" width="280" height="280" aria-label="Draw a digit from zero to nine"></canvas><div class="canvas-guide"></div></div>
-              <div class="canvas-tools"><label>Brush size <input type="range" id="brush-size" min="8" max="30" value="18"><b id="brush-size-val">18 px</b></label><label class="toggle-label"><input type="checkbox" id="eraser-toggle"> Eraser</label></div>
-              <div class="button-row"><button class="secondary-btn" id="undo-btn">↶ Undo</button><button class="secondary-btn" id="redo-btn">↷ Redo</button><button class="secondary-btn" id="clear-btn">Clear</button><button class="secondary-btn" id="upload-btn">↑ Upload</button><button class="secondary-btn" id="save-png-btn">↓ Save PNG</button><input type="file" id="image-upload" accept="image/png,image/jpeg,image/webp" hidden><button class="primary-btn" id="predict-btn" {% if not model_loaded %}disabled{% endif %}><span class="spinner hidden" id="predict-spinner"></span><span id="predict-btn-text">Predict digit</span></button></div>
-              <p class="hint">Keyboard shortcuts: Ctrl + Z undo · Ctrl + Y redo · Delete clear · Enter predict</p>
-            </article>
-            <article class="surface-card result-card">
-              <div class="card-heading"><div><h2>Prediction result</h2><p class="muted">Live output from the saved trained model.</p></div><span class="status-badge"><i></i> {{ metadata.short_name if metadata else 'CNN' }} model</span></div>
-              <div class="result-main"><div class="predicted-digit" id="predicted-digit">—</div><div><small class="eyebrow">PREDICTED DIGIT</small><h3 id="predicted-confidence">Waiting for input</h3><p class="muted" id="prediction-latency">Draw a digit to begin.</p></div></div>
-              <div class="preview-line"><div><small>PREPROCESSED MODEL INPUT</small><b>28 × 28 pixels</b></div><img id="preprocessed-preview" class="hidden" alt="Preprocessed image preview"><div id="preview-placeholder" class="preview-placeholder">28×28</div></div>
-              <div class="subheading"><h3>Top predictions</h3><span>Probability</span></div><div id="top3-list" class="top3-grid"><div class="top3-card muted"><span>#1</span><strong>—</strong><small>—</small></div><div class="top3-card muted"><span>#2</span><strong>—</strong><small>—</small></div><div class="top3-card muted"><span>#3</span><strong>—</strong><small>—</small></div></div>
-              <div class="subheading"><h3>Class probability</h3><span>0–9</span></div><div id="prob-bars" class="prob-list"></div>
-              <div class="confidence-insight" id="confidence-insight">Prediction insights will appear after inference.</div>
-              <div class="feedback-row"><span>Was this prediction correct?</span><button type="button" class="feedback-btn" id="feedback-correct">Yes</button><button type="button" class="feedback-btn" id="feedback-wrong">No</button><span id="feedback-status" class="muted"></span></div>
-            </article>
-          </div>
-
-          <!-- QUICK DEMO GALLERY -->
-          <article class="surface-card demo-gallery-card">
-            <div class="card-heading">
+          <!-- OVERVIEW -->
+          <section class="page active" id="page-overview">
+            <div class="welcome-row">
               <div>
-                <h2>Quick Demo Gallery</h2>
-                <p class="muted">Choose a sample digit (0–9) to load it into the drawing canvas.</p>
+                <p class="eyebrow">
+                  INJIBARA UNIVERSITY · SOFTWARE ENGINEERING
+                </p>
+                <h1>Handwritten Digit <span>Recognition</span></h1>
+                <p class="lead">
+                  An interactive machine learning laboratory for recognizing
+                  handwritten digits from 0 to 9.
+                </p>
               </div>
-              <span class="status-badge"><i></i> 10 Samples</span>
-            </div>
-            <div class="demo-gallery-grid">
-              {% for digit in range(10) %}
-              <button type="button" class="demo-digit-btn" data-demo-digit="{{ digit }}" aria-label="Load sample digit {{ digit }}">
-                <img src="{{ url_for('static', filename='demo_digits/digit_' ~ digit ~ '.png') }}" alt="Handwritten digit {{ digit }}" loading="lazy">
-                <span>{{ digit }}</span>
+              <button class="primary-btn" data-go="studio">
+                <span>✎</span> Open Recognition Studio
               </button>
-              {% endfor %}
             </div>
-            <p class="hint" id="demo-gallery-status">Select a sample, then click Predict digit.</p>
-          </article>
-        </section>
+            <div class="hero-panel">
+              <div class="hero-copy">
+                <span class="overline">GROUP 06 · RESEARCH PROJECT</span>
+                <h2>
+                  Turning handwritten<br />digits into <em>intelligence.</em>
+                </h2>
+                <p>
+                  Explore a complete workflow — from drawing a digit to
+                  neural-network inference and experimental model evaluation.
+                </p>
+                <button class="text-btn" data-go="about">
+                  Explore the project <span>→</span>
+                </button>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="digit-cloud">
+                  <span>8</span><i>3</i><b>7</b><small>0</small
+                  ><strong>5</strong><em>2</em>
+                </div>
+                <div class="art-chip">CNN · 99.26%</div>
+              </div>
+            </div>
+            <div class="metric-grid">
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>TEST ACCURACY</span
+                  ><span class="metric-icon purple">◎</span>
+                </div>
+                <strong
+                  >{{ "%.2f"|format((metadata.test_metrics.accuracy if metadata
+                  and metadata.test_metrics else 0) * 100) }}<small
+                    >%</small
+                  ></strong
+                >
+                <p>Held-out MNIST test set</p>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>TRAINING IMAGES</span
+                  ><span class="metric-icon blue">▦</span>
+                </div>
+                <strong>54,000</strong>
+                <p>Stratified training split</p>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>MODEL CLASSES</span
+                  ><span class="metric-icon teal">⌗</span>
+                </div>
+                <strong>10</strong>
+                <p>Digit categories · 0–9</p>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>MODELS EVALUATED</span
+                  ><span class="metric-icon orange">◫</span>
+                </div>
+                <strong>04</strong>
+                <p>KNN · SVM · ANN · CNN</p>
+              </article>
+            </div>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">GET STARTED</p>
+                <h2>Explore the workspace</h2>
+              </div>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-card" data-go="studio">
+                <span class="quick-icon blue"></span
+                ><strong>Recognition Studio</strong
+                ><small
+                  >Draw or upload a digit and run a live CNN prediction.</small
+                ><b>Open studio →</b>
+              </button>
+              <button class="quick-card" data-go="analytics">
+                <span class="quick-icon purple"></span
+                ><strong>Analytics Dashboard</strong
+                ><small
+                  >Explore your browser-local prediction activity and
+                  confidence.</small
+                ><b>View analytics →</b>
+              </button>
+              <button class="quick-card" data-go="batch">
+                <span class="quick-icon teal"></span
+                ><strong>Batch Recognition</strong
+                ><small>Classify up to ten images in one request.</small
+                ><b>Run a batch →</b>
+              </button>
+              <button class="quick-card" data-go="performance">
+                <span class="quick-icon purple"></span
+                ><strong>Research Results</strong
+                ><small
+                  >Review measured metrics, training curves and confusion
+                  matrices.</small
+                ><b>View performance →</b>
+              </button>
+              <button class="quick-card" data-go="monitoring">
+                <span class="quick-icon blue"></span
+                ><strong>Model Monitoring</strong
+                ><small
+                  >Check the live Flask service and loaded model
+                  environment.</small
+                ><b>Check status →</b>
+              </button>
+            </div>
+            <div class="two-column">
+              <article class="surface-card">
+                <div class="card-heading">
+                  <div>
+                    <p class="eyebrow">DEPLOYED MODEL</p>
+                    <h3>
+                      {{ metadata.model_name if metadata else 'CNN (32-64-128)'
+                      }}
+                    </h3>
+                  </div>
+                  <span class="status-badge"><i></i> Ready</span>
+                </div>
+                <p class="muted">
+                  Convolutional neural network selected for the deployed
+                  recognition workflow.
+                </p>
+                <div class="model-facts">
+                  <div><small>Input tensor</small><b>28 × 28 × 1</b></div>
+                  <div><small>Parameters</small><b>422,314</b></div>
+                  <div><small>Inference</small><b>0.3161 ms / image</b></div>
+                </div>
+              </article>
+              <article class="surface-card">
+                <p class="eyebrow">PROJECT INFORMATION</p>
+                <h3>Machine Learning</h3>
+                <p class="muted">
+                  Department of Software Engineering<br />College of Engineering
+                  and Technology<br />Injibara University
+                </p>
+                <button class="subtle-btn" data-go="about">
+                  Project overview →
+                </button>
+              </article>
+            </div>
+          </section>
 
-        <!-- ANALYTICS -->
-        <section class="page" id="page-analytics">
-          <div class="page-intro"><p class="eyebrow">WORKSPACE INTELLIGENCE</p><h1>Analytics Dashboard</h1><p class="lead">Live summaries derived from predictions saved in this browser. These are usage analytics, not test-set evaluation metrics.</p></div>
-          <div class="metric-grid compact">
-            <article class="metric-card"><span class="metric-label">TOTAL PREDICTIONS</span><strong id="analytics-total">0</strong><p>Saved in this browser</p></article>
-            <article class="metric-card"><span class="metric-label">AVERAGE CONFIDENCE</span><strong id="analytics-confidence">—</strong><p>Across saved predictions</p></article>
-            <article class="metric-card"><span class="metric-label">MOST COMMON DIGIT</span><strong id="analytics-common">—</strong><p>Most frequent prediction</p></article>
-            <article class="metric-card"><span class="metric-label">AVG. INFERENCE</span><strong id="analytics-latency">—</strong><p>Recorded request time</p></article>
-          </div>
-          <div class="two-column">
-            <article class="surface-card"><div class="card-heading"><div><h2>Predictions by digit</h2><p class="muted">Distribution of your saved activity.</p></div></div><div id="analytics-digit-chart" class="analytics-bars"></div></article>
-            <article class="surface-card"><div class="card-heading"><div><h2>Confidence profile</h2><p class="muted">Saved prediction confidence ranges.</p></div></div><div id="analytics-confidence-chart" class="analytics-bars"></div></article>
-          </div>
-          <article class="surface-card"><h2>Activity summary</h2><p class="muted" id="analytics-summary">Make predictions in Recognition Studio to populate your dashboard.</p><button class="secondary-btn" data-go="studio">Start a prediction</button></article>
-        </section>
+          <!-- RECOGNITION STUDIO -->
+          <section class="page" id="page-studio">
+            <div class="page-intro">
+              <p class="eyebrow">INTERACTIVE INFERENCE</p>
+              <h1>Recognition Studio</h1>
+              <p class="lead">
+                Draw a single digit or upload an image. The trained CNN will
+                process it using the project's MNIST-aligned preprocessing
+                pipeline.
+              </p>
+            </div>
+            <div class="studio-grid">
+              <article class="surface-card drawing-card">
+                <div class="card-heading">
+                  <div>
+                    <h2>Drawing canvas</h2>
+                    <p class="muted">
+                      Use your mouse, trackpad or touchscreen.
+                    </p>
+                  </div>
+                  <span class="canvas-state" id="canvas-state">● Empty</span>
+                </div>
+                <div class="canvas-stage">
+                  <canvas
+                    id="digit-canvas"
+                    width="280"
+                    height="280"
+                    aria-label="Draw a digit from zero to nine"
+                  ></canvas>
+                  <div class="canvas-guide"></div>
+                </div>
+                <div class="canvas-tools">
+                  <label
+                    >Brush size
+                    <input
+                      type="range"
+                      id="brush-size"
+                      min="8"
+                      max="30"
+                      value="18"
+                    /><b id="brush-size-val">18 px</b></label
+                  ><label class="toggle-label"
+                    ><input type="checkbox" id="eraser-toggle" /> Eraser</label
+                  >
+                </div>
+                <div class="button-row">
+                  <button class="secondary-btn" id="undo-btn">↶ Undo</button
+                  ><button class="secondary-btn" id="redo-btn">↷ Redo</button
+                  ><button class="secondary-btn" id="clear-btn">Clear</button
+                  ><button class="secondary-btn" id="upload-btn">
+                    ↑ Upload</button
+                  ><button class="secondary-btn" id="save-png-btn">
+                    ↓ Save PNG</button
+                  ><input
+                    type="file"
+                    id="image-upload"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                  /><button
+                    class="primary-btn"
+                    id="predict-btn"
+                    {%
+                    if
+                    not
+                    model_loaded
+                    %}disabled{%
+                    endif
+                    %}
+                  >
+                    <span class="spinner hidden" id="predict-spinner"></span
+                    ><span id="predict-btn-text">Predict digit</span>
+                  </button>
+                </div>
+                <p class="hint">
+                  Keyboard shortcuts: Ctrl + Z undo · Ctrl + Y redo · Delete
+                  clear · Enter predict
+                </p>
+              </article>
+              <article class="surface-card result-card">
+                <div class="card-heading">
+                  <div>
+                    <h2>Prediction result</h2>
+                    <p class="muted">
+                      Live output from the saved trained model.
+                    </p>
+                  </div>
+                  <span class="status-badge"
+                    ><i></i> {{ metadata.short_name if metadata else 'CNN' }}
+                    model</span
+                  >
+                </div>
+                <div class="result-main">
+                  <div class="predicted-digit" id="predicted-digit">—</div>
+                  <div>
+                    <small class="eyebrow">PREDICTED DIGIT</small>
+                    <h3 id="predicted-confidence">Waiting for input</h3>
+                    <p class="muted" id="prediction-latency">
+                      Draw a digit to begin.
+                    </p>
+                  </div>
+                </div>
+                <div class="preview-line">
+                  <div>
+                    <small>PREPROCESSED MODEL INPUT</small><b>28 × 28 pixels</b>
+                  </div>
+                  <img
+                    id="preprocessed-preview"
+                    class="hidden"
+                    alt="Preprocessed image preview"
+                  />
+                  <div id="preview-placeholder" class="preview-placeholder">
+                    28×28
+                  </div>
+                </div>
+                <div class="subheading">
+                  <h3>Top predictions</h3>
+                  <span>Probability</span>
+                </div>
+                <div id="top3-list" class="top3-grid">
+                  <div class="top3-card muted">
+                    <span>#1</span><strong>—</strong><small>—</small>
+                  </div>
+                  <div class="top3-card muted">
+                    <span>#2</span><strong>—</strong><small>—</small>
+                  </div>
+                  <div class="top3-card muted">
+                    <span>#3</span><strong>—</strong><small>—</small>
+                  </div>
+                </div>
+                <div class="subheading">
+                  <h3>Class probability</h3>
+                  <span>0–9</span>
+                </div>
+                <div id="prob-bars" class="prob-list"></div>
+                <div class="confidence-insight" id="confidence-insight">
+                  Prediction insights will appear after inference.
+                </div>
+                <div class="feedback-row">
+                  <span>Was this prediction correct?</span
+                  ><button
+                    type="button"
+                    class="feedback-btn"
+                    id="feedback-correct"
+                  >
+                    Yes</button
+                  ><button
+                    type="button"
+                    class="feedback-btn"
+                    id="feedback-wrong"
+                  >
+                    No</button
+                  ><span id="feedback-status" class="muted"></span>
+                </div>
+              </article>
+            </div>
 
-        <!-- BATCH -->
-        <section class="page" id="page-batch">
-          <div class="page-intro"><p class="eyebrow">MULTI-IMAGE INFERENCE</p><h1>Batch Recognition</h1><p class="lead">Upload up to 10 images and process them with the same saved CNN and preprocessing pipeline.</p></div>
-          <article class="surface-card">
-            <div class="upload-dropzone"><div class="upload-symbol">⇧</div><h2>Select image files</h2><p class="muted">PNG, JPEG or WebP · maximum 10 images · each file up to 5 MB</p><input id="batch-files" type="file" accept="image/png,image/jpeg,image/webp" multiple><button class="primary-btn" id="batch-run">Run batch prediction</button><span id="batch-status" class="muted" role="status">No batch submitted yet.</span></div>
-          </article>
-          <article class="surface-card"><div class="card-heading"><div><h2>Batch results</h2><p class="muted">Successful results are also added to Prediction History.</p></div><button class="secondary-btn" id="batch-export" disabled>Export batch CSV</button></div><div class="table-wrap"><table><thead><tr><th>File</th><th>Predicted digit</th><th>Confidence</th><th>Inference</th><th>Status</th></tr></thead><tbody id="batch-results"><tr><td colspan="5" class="empty-cell">Choose images to begin.</td></tr></tbody></table></div></article>
-        </section>
+            <!-- QUICK DEMO GALLERY -->
+            <article class="surface-card demo-gallery-card">
+              <div class="card-heading">
+                <div>
+                  <h2>Quick Demo Gallery</h2>
+                  <p class="muted">
+                    Choose a sample digit (0–9) to load it into the drawing
+                    canvas.
+                  </p>
+                </div>
+                <span class="status-badge"><i></i> 10 Samples</span>
+              </div>
+              <div class="demo-gallery-grid">
+                {% for digit in range(10) %}
+                <button
+                  type="button"
+                  class="demo-digit-btn"
+                  data-demo-digit="{{ digit }}"
+                  aria-label="Load sample digit {{ digit }}"
+                >
+                  <img
+                    src="{{ url_for('static', filename='demo_digits/digit_' ~ digit ~ '.png') }}"
+                    alt="Handwritten digit {{ digit }}"
+                    loading="lazy"
+                  />
+                  <span>{{ digit }}</span>
+                </button>
+                {% endfor %}
+              </div>
+              <p class="hint" id="demo-gallery-status">
+                Select a sample, then click Predict digit.
+              </p>
+            </article>
+          </section>
 
-        <!-- IMAGE PROCESSING -->
-        <section class="page" id="page-processing">
-          <div class="page-intro"><p class="eyebrow">INPUT DIAGNOSTICS</p><h1>Image Processing Lab</h1><p class="lead">Inspect an image and the final 28×28 model input generated by the existing production preprocessing function.</p></div>
-          <article class="surface-card">
-            <div class="toolbar"><div><h2>Inspect an image</h2><p class="muted">Select a single PNG, JPEG or WebP image.</p></div><input type="file" id="inspect-file" accept="image/png,image/jpeg,image/webp"><button class="primary-btn" id="inspect-run">Analyze image</button></div>
-            <p id="inspect-status" class="muted" role="status">No image analyzed yet.</p>
-          </article>
-          <div class="visual-grid">
-            <article class="surface-card"><h3>Original grayscale</h3><img id="inspect-grayscale" class="research-image hidden" alt="Original grayscale input"><p class="muted" id="inspect-original-placeholder">Waiting for an image.</p></article>
-            <article class="surface-card"><h3>Final model input · 28×28</h3><img id="inspect-model-input" class="research-image pixel-preview hidden" alt="Preprocessed 28 by 28 model input"><p class="muted" id="inspect-model-placeholder">Waiting for preprocessing.</p></article>
-          </div>
-          <article class="surface-card"><h2>Processing diagnostics</h2><div class="model-facts" id="inspect-facts"><div><small>Dimensions</small><b>—</b></div><div><small>Detected bounds</small><b>—</b></div><div><small>Normalization</small><b>—</b></div></div></article>
-        </section>
+          <!-- ANALYTICS -->
+          <section class="page" id="page-analytics">
+            <div class="page-intro">
+              <p class="eyebrow">WORKSPACE INTELLIGENCE</p>
+              <h1>Analytics Dashboard</h1>
+              <p class="lead">
+                Live summaries derived from predictions saved in this browser.
+                These are usage analytics, not test-set evaluation metrics.
+              </p>
+            </div>
+            <div class="metric-grid compact">
+              <article class="metric-card">
+                <span class="metric-label">TOTAL PREDICTIONS</span
+                ><strong id="analytics-total">0</strong>
+                <p>Saved in this browser</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">AVERAGE CONFIDENCE</span
+                ><strong id="analytics-confidence">—</strong>
+                <p>Across saved predictions</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">MOST COMMON DIGIT</span
+                ><strong id="analytics-common">—</strong>
+                <p>Most frequent prediction</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">AVG. INFERENCE</span
+                ><strong id="analytics-latency">—</strong>
+                <p>Recorded request time</p>
+              </article>
+            </div>
+            <div class="two-column">
+              <article class="surface-card">
+                <div class="card-heading">
+                  <div>
+                    <h2>Predictions by digit</h2>
+                    <p class="muted">Distribution of your saved activity.</p>
+                  </div>
+                </div>
+                <div id="analytics-digit-chart" class="analytics-bars"></div>
+              </article>
+              <article class="surface-card">
+                <div class="card-heading">
+                  <div>
+                    <h2>Confidence profile</h2>
+                    <p class="muted">Saved prediction confidence ranges.</p>
+                  </div>
+                </div>
+                <div
+                  id="analytics-confidence-chart"
+                  class="analytics-bars"
+                ></div>
+              </article>
+            </div>
+            <article class="surface-card">
+              <h2>Activity summary</h2>
+              <p class="muted" id="analytics-summary">
+                Make predictions in Recognition Studio to populate your
+                dashboard.
+              </p>
+              <button class="secondary-btn" data-go="studio">
+                Start a prediction
+              </button>
+            </article>
+          </section>
 
-        <!-- MONITORING -->
-        <section class="page" id="page-monitoring">
-          <div class="page-intro"><p class="eyebrow">RUNTIME OBSERVABILITY</p><h1>Model Monitoring</h1><p class="lead">Live application and model diagnostics from the Flask health endpoint.</p></div>
-          <div class="metric-grid compact">
-            <article class="metric-card"><span class="metric-label">SERVICE STATUS</span><strong id="monitor-status">Checking</strong><p id="monitor-status-note">Waiting for health response</p></article>
-            <article class="metric-card"><span class="metric-label">MODEL PARAMETERS</span><strong id="monitor-parameters">—</strong><p>Loaded Keras model</p></article>
-            <article class="metric-card"><span class="metric-label">SERVER UPTIME</span><strong id="monitor-uptime">—</strong><p>Since this process started</p></article>
-            <article class="metric-card"><span class="metric-label">MODEL INPUT</span><strong id="monitor-input">—</strong><p>Runtime input tensor</p></article>
-          </div>
-          <article class="surface-card"><div class="card-heading"><div><h2>Runtime environment</h2><p class="muted">Reported by the active Flask server.</p></div><button class="secondary-btn" id="monitor-refresh">Refresh status</button></div><div class="model-facts" id="monitor-facts"><div><small>Python</small><b>—</b></div><div><small>TensorFlow</small><b>—</b></div><div><small>Model</small><b>—</b></div></div></article>
-        </section>
+          <!-- BATCH -->
+          <section class="page" id="page-batch">
+            <div class="page-intro">
+              <p class="eyebrow">MULTI-IMAGE INFERENCE</p>
+              <h1>Batch Recognition</h1>
+              <p class="lead">
+                Upload up to 10 images and process them with the same saved CNN
+                and preprocessing pipeline.
+              </p>
+            </div>
+            <article class="surface-card">
+              <div class="upload-dropzone">
+                <div class="upload-symbol">⇧</div>
+                <h2>Select image files</h2>
+                <p class="muted">
+                  PNG, JPEG or WebP · maximum 10 images · each file up to 5 MB
+                </p>
+                <input
+                  id="batch-files"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  multiple
+                /><button class="primary-btn" id="batch-run">
+                  Run batch prediction</button
+                ><span id="batch-status" class="muted" role="status"
+                  >No batch submitted yet.</span
+                >
+              </div>
+            </article>
+            <article class="surface-card">
+              <div class="card-heading">
+                <div>
+                  <h2>Batch results</h2>
+                  <p class="muted">
+                    Successful results are also added to Prediction History.
+                  </p>
+                </div>
+                <button class="secondary-btn" id="batch-export" disabled>
+                  Export batch CSV
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>File</th>
+                      <th>Predicted digit</th>
+                      <th>Confidence</th>
+                      <th>Inference</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="batch-results">
+                    <tr>
+                      <td colspan="5" class="empty-cell">
+                        Choose images to begin.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
 
-        <!-- PRACTICE -->
-        <section class="page" id="page-practice">
-          <div class="page-intro"><p class="eyebrow">LEARNING MODE</p><h1>AI Practice Mode</h1><p class="lead">Practice drawing a requested digit and compare your drawing with the CNN prediction.</p></div>
-          <div class="two-column">
-            <article class="surface-card practice-card"><p class="eyebrow">YOUR CHALLENGE</p><div class="practice-target" id="practice-target">?</div><p class="muted">Draw the digit shown above.</p><div class="practice-canvas-wrap"><canvas id="practice-canvas" width="280" height="280" aria-label="Practice drawing canvas"></canvas></div><div class="button-row"><button class="secondary-btn" id="practice-clear">Clear</button><button class="primary-btn" id="practice-check">Check my digit</button></div><button class="text-btn" id="practice-new">New challenge →</button></article>
-            <article class="surface-card"><h2>Practice progress</h2><div class="metric-grid compact practice-stats"><article class="metric-card"><span class="metric-label">ATTEMPTS</span><strong id="practice-attempts">0</strong></article><article class="metric-card"><span class="metric-label">MATCHES</span><strong id="practice-matches">0</strong></article></div><div id="practice-feedback" class="confidence-insight">Complete a challenge to see your result.</div><p class="note">Practice score is a simple session measure. It does not change the trained model.</p></article>
-          </div>
-        </section>
+          <!-- IMAGE PROCESSING -->
+          <section class="page" id="page-processing">
+            <div class="page-intro">
+              <p class="eyebrow">INPUT DIAGNOSTICS</p>
+              <h1>Image Processing Lab</h1>
+              <p class="lead">
+                Inspect an image and the final 28×28 model input generated by
+                the existing production preprocessing function.
+              </p>
+            </div>
+            <article class="surface-card">
+              <div class="toolbar">
+                <div>
+                  <h2>Inspect an image</h2>
+                  <p class="muted">Select a single PNG, JPEG or WebP image.</p>
+                </div>
+                <input
+                  type="file"
+                  id="inspect-file"
+                  accept="image/png,image/jpeg,image/webp"
+                /><button class="primary-btn" id="inspect-run">
+                  Analyze image
+                </button>
+              </div>
+              <p id="inspect-status" class="muted" role="status">
+                No image analyzed yet.
+              </p>
+            </article>
+            <div class="visual-grid">
+              <article class="surface-card">
+                <h3>Original grayscale</h3>
+                <img
+                  id="inspect-grayscale"
+                  class="research-image hidden"
+                  alt="Original grayscale input"
+                />
+                <p class="muted" id="inspect-original-placeholder">
+                  Waiting for an image.
+                </p>
+              </article>
+              <article class="surface-card">
+                <h3>Final model input · 28×28</h3>
+                <img
+                  id="inspect-model-input"
+                  class="research-image pixel-preview hidden"
+                  alt="Preprocessed 28 by 28 model input"
+                />
+                <p class="muted" id="inspect-model-placeholder">
+                  Waiting for preprocessing.
+                </p>
+              </article>
+            </div>
+            <article class="surface-card">
+              <h2>Processing diagnostics</h2>
+              <div class="model-facts" id="inspect-facts">
+                <div><small>Dimensions</small><b>—</b></div>
+                <div><small>Detected bounds</small><b>—</b></div>
+                <div><small>Normalization</small><b>—</b></div>
+              </div>
+            </article>
+          </section>
 
-        <!-- REPORTS -->
-        <section class="page" id="page-reports">
-          <div class="page-intro"><p class="eyebrow">PORTABLE RESULTS</p><h1>Reports & Export</h1><p class="lead">Export local prediction activity and project evaluation information for documentation and presentations.</p></div>
-          <div class="quick-grid">
-            <article class="surface-card report-card"><span class="quick-icon blue">▤</span><h3>Prediction CSV</h3><p class="muted">Export the browser's saved prediction history.</p><button class="secondary-btn" id="report-csv">Download CSV</button></article>
-            <article class="surface-card report-card"><span class="quick-icon purple">◇</span><h3>Prediction JSON</h3><p class="muted">Download complete local prediction records, including feedback.</p><button class="secondary-btn" id="report-json">Download JSON</button></article>
-            <article class="surface-card report-card"><span class="quick-icon teal">▧</span><h3>Printable project summary</h3><p class="muted">Open a print-ready report with verified metadata and metrics.</p><button class="primary-btn" id="report-print">Open print view</button></article>
-          </div>
-          <article class="surface-card"><h2>Export notes</h2><p class="muted">Prediction activity is stored in your current browser. Project evaluation figures are taken from the supplied metadata and comparison CSV. The printable view can be saved as PDF using your browser's print dialog.</p></article>
-        </section>
+          <!-- MONITORING -->
+          <section class="page" id="page-monitoring">
+            <div class="page-intro">
+              <p class="eyebrow">RUNTIME OBSERVABILITY</p>
+              <h1>Model Monitoring</h1>
+              <p class="lead">
+                Live application and model diagnostics from the Flask health
+                endpoint.
+              </p>
+            </div>
+            <div class="metric-grid compact">
+              <article class="metric-card">
+                <span class="metric-label">SERVICE STATUS</span
+                ><strong id="monitor-status">Checking</strong>
+                <p id="monitor-status-note">Waiting for health response</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">MODEL PARAMETERS</span
+                ><strong id="monitor-parameters">—</strong>
+                <p>Loaded Keras model</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">SERVER UPTIME</span
+                ><strong id="monitor-uptime">—</strong>
+                <p>Since this process started</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">MODEL INPUT</span
+                ><strong id="monitor-input">—</strong>
+                <p>Runtime input tensor</p>
+              </article>
+            </div>
+            <article class="surface-card">
+              <div class="card-heading">
+                <div>
+                  <h2>Runtime environment</h2>
+                  <p class="muted">Reported by the active Flask server.</p>
+                </div>
+                <button class="secondary-btn" id="monitor-refresh">
+                  Refresh status
+                </button>
+              </div>
+              <div class="model-facts" id="monitor-facts">
+                <div><small>Python</small><b>—</b></div>
+                <div><small>TensorFlow</small><b>—</b></div>
+                <div><small>Model</small><b>—</b></div>
+              </div>
+            </article>
+          </section>
 
-        <!-- PROFILE -->
-        <section class="page" id="page-profile">
-          <div class="page-intro"><p class="eyebrow">LOCAL WORKSPACE</p><h1>Workspace Profile</h1><p class="lead">Set a local display identity for this browser. This profile is not a secure account or authentication system.</p></div>
-          <article class="surface-card profile-card"><h2>Display profile</h2><label>Display name<input id="profile-name" maxlength="80" placeholder="Your name"></label><label>Email (optional)<input id="profile-email" type="email" maxlength="254" placeholder="you@example.com"></label><button class="primary-btn" id="profile-save">Save profile</button><p class="muted" id="profile-status">Profile is stored only in this browser.</p></article>
-          <article class="surface-card"><h2>Security note</h2><p class="muted">This single-user academic package does not include server-side account authentication. Do not use the local profile as an access-control or security boundary.</p></article>
-        </section>
+          <!-- PRACTICE -->
+          <section class="page" id="page-practice">
+            <div class="page-intro">
+              <p class="eyebrow">LEARNING MODE</p>
+              <h1>AI Practice Mode</h1>
+              <p class="lead">
+                Practice drawing a requested digit and compare your drawing with
+                the CNN prediction.
+              </p>
+            </div>
+            <div class="two-column">
+              <article class="surface-card practice-card">
+                <p class="eyebrow">YOUR CHALLENGE</p>
+                <div class="practice-target" id="practice-target">?</div>
+                <p class="muted">Draw the digit shown above.</p>
+                <div class="practice-canvas-wrap">
+                  <canvas
+                    id="practice-canvas"
+                    width="280"
+                    height="280"
+                    aria-label="Practice drawing canvas"
+                  ></canvas>
+                </div>
+                <div class="button-row">
+                  <button class="secondary-btn" id="practice-clear">
+                    Clear</button
+                  ><button class="primary-btn" id="practice-check">
+                    Check my digit
+                  </button>
+                </div>
+                <button class="text-btn" id="practice-new">
+                  New challenge →
+                </button>
+              </article>
+              <article class="surface-card">
+                <h2>Practice progress</h2>
+                <div class="metric-grid compact practice-stats">
+                  <article class="metric-card">
+                    <span class="metric-label">ATTEMPTS</span
+                    ><strong id="practice-attempts">0</strong>
+                  </article>
+                  <article class="metric-card">
+                    <span class="metric-label">MATCHES</span
+                    ><strong id="practice-matches">0</strong>
+                  </article>
+                </div>
+                <div id="practice-feedback" class="confidence-insight">
+                  Complete a challenge to see your result.
+                </div>
+                <p class="note">
+                  Practice score is a simple session measure. It does not change
+                  the trained model.
+                </p>
+              </article>
+            </div>
+          </section>
 
-        <!-- HISTORY -->
-        <section class="page" id="page-history">
-          <div class="page-intro"><p class="eyebrow">YOUR RECENT ACTIVITY</p><h1>Prediction History</h1><p class="lead">Predictions are stored in this browser. Export your history as a CSV file at any time.</p></div>
-          <article class="surface-card"><div class="toolbar"><input id="history-search" type="search" placeholder="Search by digit..."><div><button class="secondary-btn" id="export-history">Export CSV</button><button class="secondary-btn danger-btn" id="clear-history">Clear history</button></div></div><div class="table-wrap"><table><thead><tr><th>Digit</th><th>Confidence</th><th>Model</th><th>Inference</th><th>Date & time</th></tr></thead><tbody id="history-body"><tr><td colspan="5" class="empty-cell">No predictions yet. Visit Recognition Studio to get started.</td></tr></tbody></table></div></article>
-        </section>
+          <!-- REPORTS -->
+          <section class="page" id="page-reports">
+            <div class="page-intro">
+              <p class="eyebrow">PORTABLE RESULTS</p>
+              <h1>Reports & Export</h1>
+              <p class="lead">
+                Export local prediction activity and project evaluation
+                information for documentation and presentations.
+              </p>
+            </div>
+            <div class="quick-grid">
+              <article class="surface-card report-card">
+                <span class="quick-icon blue">▤</span>
+                <h3>Prediction CSV</h3>
+                <p class="muted">
+                  Export the browser's saved prediction history.
+                </p>
+                <button class="secondary-btn" id="report-csv">
+                  Download CSV
+                </button>
+              </article>
+              <article class="surface-card report-card">
+                <span class="quick-icon purple">◇</span>
+                <h3>Prediction JSON</h3>
+                <p class="muted">
+                  Download complete local prediction records, including
+                  feedback.
+                </p>
+                <button class="secondary-btn" id="report-json">
+                  Download JSON
+                </button>
+              </article>
+              <article class="surface-card report-card">
+                <span class="quick-icon teal">▧</span>
+                <h3>Printable project summary</h3>
+                <p class="muted">
+                  Open a print-ready report with verified metadata and metrics.
+                </p>
+                <button class="primary-btn" id="report-print">
+                  Open print view
+                </button>
+              </article>
+            </div>
+            <article class="surface-card">
+              <h2>Export notes</h2>
+              <p class="muted">
+                Prediction activity is stored in your current browser. Project
+                evaluation figures are taken from the supplied metadata and
+                comparison CSV. The printable view can be saved as PDF using
+                your browser's print dialog.
+              </p>
+            </article>
+          </section>
 
-        <!-- PERFORMANCE -->
-        <section class="page" id="page-performance">
-          <div class="page-intro"><p class="eyebrow">EXPERIMENTAL EVALUATION</p><h1>Model Performance</h1><p class="lead">Evaluation results reported by the project on the same held-out MNIST test set of 10,000 images.</p></div>
-          <div class="metric-grid compact">
-            <article class="metric-card"><span class="metric-label">CNN ACCURACY</span><strong>99.26<small>%</small></strong><p>Best test accuracy in this comparison</p></article>
-            <article class="metric-card"><span class="metric-label">CNN MACRO F1</span><strong>99.26<small>%</small></strong><p>Macro-averaged F1 score</p></article>
-            <article class="metric-card"><span class="metric-label">MISCLASSIFIED</span><strong>74</strong><p>Out of 10,000 test images</p></article>
-            <article class="metric-card"><span class="metric-label">CNN INFERENCE</span><strong>0.316<small>ms</small></strong><p>Average per test image</p></article>
-          </div>
-          <article class="surface-card"><div class="card-heading"><div><h2>Algorithm comparison</h2><p class="muted">Values loaded from evaluation/model_comparison.csv.</p></div></div><div class="table-wrap"><table><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 score</th><th>Train time</th><th>Inference / image</th></tr></thead><tbody>{% for row in comparison_rows %}<tr><td><b>{{ row.Short_Name }}</b><small class="table-sub">{{ row.Model }}</small></td><td>{{ "%.2f"|format((row.Accuracy|float)*100) }}%</td><td>{{ "%.2f"|format((row.Precision_Macro|float)*100) }}%</td><td>{{ "%.2f"|format((row.Recall_Macro|float)*100) }}%</td><td>{{ "%.2f"|format((row.F1_Macro|float)*100) }}%</td><td>{{ "%.2f"|format(row.Training_Time_s|float) }} s</td><td>{{ "%.4f"|format(row.Inference_Time_ms_per_img|float) }} ms</td></tr>{% endfor %}</tbody></table></div></article>
-          <div class="visual-grid">
-            <article class="surface-card"><h3>Model comparison</h3><img class="research-image" src="/media/evaluation/plots/model_comparison.png" alt="Model comparison evaluation chart" onerror="this.style.display='none'"></article>
-            <article class="surface-card"><h3>CNN training curves</h3><img class="research-image" src="/media/evaluation/plots/cnn_training_curves.png" alt="CNN training and validation curves" onerror="this.style.display='none'"></article>
-            <article class="surface-card"><h3>CNN confusion matrix</h3><img class="research-image" src="/media/evaluation/confusion_matrices/cnn_confusion_matrix.png" alt="CNN confusion matrix" onerror="this.style.display='none'"></article>
-            <article class="surface-card"><h3>Misclassified examples</h3><img class="research-image" src="/media/evaluation/plots/best_model_errors.png" alt="Examples of model errors" onerror="this.style.display='none'"></article>
-          </div>
-          <p class="note">Reported measurements are reproduced from the supplied project artifacts. Runtime can vary with hardware and software environment.</p>
-        </section>
+          <!-- PROFILE -->
+          <section class="page" id="page-profile">
+            <div class="page-intro">
+              <p class="eyebrow">PERSONAL WORKSPACE</p>
+              <h1>My Professional Profile</h1>
+              <p class="lead">
+                Manage your display identity and profile photo for this browser.
+              </p>
+            </div>
 
-        <!-- DATASET -->
-        <section class="page" id="page-dataset">
-          <div class="page-intro"><p class="eyebrow">DATA EXPLORATION</p><h1>Dataset Explorer</h1><p class="lead">The project uses the official MNIST handwritten digit database.</p></div>
-          <div class="metric-grid compact"><article class="metric-card"><span class="metric-label">TOTAL IMAGES</span><strong>70,000</strong><p>60,000 training + 10,000 test</p></article><article class="metric-card"><span class="metric-label">TRAINING SPLIT</span><strong>54,000</strong><p>Training examples used by models</p></article><article class="metric-card"><span class="metric-label">VALIDATION</span><strong>6,000</strong><p>Stratified validation split</p></article><article class="metric-card"><span class="metric-label">IMAGE FORMAT</span><strong>28×28</strong><p>Grayscale · 10 classes</p></article></div>
-          <div class="visual-grid"><article class="surface-card"><h3>Sample handwritten digits</h3><img class="research-image" src="/media/evaluation/plots/sample_digits.png" alt="MNIST digit samples"></article><article class="surface-card"><h3>Class distribution</h3><img class="research-image" src="/media/evaluation/plots/class_distribution.png" alt="MNIST class distribution"></article></div>
-          <article class="surface-card"><h2>Preprocessing workflow</h2><div class="pipeline"><div><b>01</b><strong>Grayscale</strong><small>Convert image to one channel.</small></div><i>→</i><div><b>02</b><strong>Threshold</strong><small>Remove faint background noise.</small></div><i>→</i><div><b>03</b><strong>Crop & resize</strong><small>Fit digit inside a 20×20 box.</small></div><i>→</i><div><b>04</b><strong>Center</strong><small>Align by center of mass.</small></div><i>→</i><div><b>05</b><strong>Normalize</strong><small>Scale pixels to 0–1.</small></div></div></article>
-          <p class="note">Dataset source: LeCun, Y., Cortes, C., & Burges, C. (1998), The MNIST Database of Handwritten Digits.</p>
-        </section>
+            <article class="surface-card profile-hero-card">
+              <div class="profile-cover"></div>
+              <div class="profile-hero-content">
+                <div class="profile-photo-frame">
+                  <div
+                    class="profile-photo-placeholder"
+                    id="profile-photo-preview"
+                  >
+                    G6
+                  </div>
+                </div>
+                <div class="profile-hero-details">
+                  <span class="profile-label">DIGITLAB WORKSPACE MEMBER</span>
+                  <h2 id="profile-display-name">Your Name</h2>
+                  <p id="profile-display-email">Add your email address</p>
+                </div>
+                <div class="profile-hero-actions">
+                  <label
+                    class="primary-btn profile-upload-button"
+                    for="profile-photo-input"
+                    >Upload Photo</label
+                  >
+                  <input
+                    id="profile-photo-input"
+                    type="file"
+                    accept="image/jpeg,image/png"
+                    hidden
+                  />
+                  <button
+                    class="secondary-btn"
+                    id="profile-remove-photo"
+                    type="button"
+                  >
+                    Remove Photo
+                  </button>
+                </div>
+              </div>
+            </article>
 
-        <!-- ABOUT -->
-        <section class="page" id="page-about">
-          <div class="page-intro"><p class="eyebrow">THE RESEARCH</p><h1>About the Project</h1><p class="lead">An end-to-end study of classical machine learning and deep learning methods for handwritten digit recognition.</p></div>
-          <article class="surface-card about-hero"><span class="overline">INJIBARA UNIVERSITY · GROUP 06</span><h2>From pixels to predictions.</h2><p>This project explores how machine learning algorithms can classify handwritten digits and how an evaluated model can be integrated into an interactive web application.</p></article>
-          <div class="two-column"><article class="surface-card"><h2>Project details</h2><dl class="details-list"><div><dt>Institution</dt><dd>Injibara University</dd></div><div><dt>College</dt><dd>College of Engineering and Technology</dd></div><div><dt>Department</dt><dd>Software Engineering</dd></div><div><dt>Course</dt><dd>Machine Learning</dd></div><div><dt>Instructor</dt><dd>Wanos Guade Wolle</dd></div><div><dt>Group</dt><dd>Group 06 · 3 members</dd></div><div><dt>Dataset</dt><dd>Official MNIST database</dd></div></dl></article><article class="surface-card"><h2>Objectives</h2><ul class="clean-list"><li>Explore and preprocess the MNIST dataset.</li><li>Implement KNN and SVM classical learning methods.</li><li>Train ANN and CNN deep learning architectures.</li><li>Evaluate all models on a shared held-out test set.</li><li>Deploy the selected model in a Flask web application.</li></ul></article></div>
-          <article class="surface-card"><h2>Technology stack</h2><div class="tech-tags"><span>Python</span><span>TensorFlow / Keras</span><span>Scikit-learn</span><span>Flask</span><span>NumPy</span><span>Pandas</span><span>HTML5 Canvas</span><span>CSS3</span><span>JavaScript</span><span>MNIST</span></div></article>
-          <article class="surface-card"><h2>Methodology</h2><p class="muted">The project follows a workflow of dataset inspection, preprocessing, model development, validation, held-out testing, comparative evaluation, model serialization and web deployment. The report describes a stratified 54,000 / 6,000 training-validation split and an untouched 10,000-image test set.</p></article>
-        </section>
+            <div class="profile-layout-grid">
+              <article class="surface-card profile-form-card">
+                <div class="profile-section-heading">
+                  <div>
+                    <p class="eyebrow">PERSONAL INFORMATION</p>
+                    <h2>Profile Details</h2>
+                  </div>
+                  <span class="profile-section-icon">✦</span>
+                </div>
+                <label for="profile-name"
+                  >Display Name<input
+                    id="profile-name"
+                    maxlength="80"
+                    placeholder="Enter your full name"
+                /></label>
+                <label for="profile-email"
+                  >Email Address<input
+                    id="profile-email"
+                    type="email"
+                    maxlength="254"
+                    placeholder="you@example.com"
+                /></label>
+                <label for="profile-bio"
+                  >Professional Bio<textarea
+                    id="profile-bio"
+                    maxlength="300"
+                    rows="4"
+                    placeholder="Write a short professional introduction..."
+                  ></textarea>
+                </label>
+                <button
+                  class="primary-btn profile-save-button"
+                  id="profile-save"
+                  type="button"
+                >
+                  Save Profile Changes
+                </button>
+                <p class="muted" id="profile-status" aria-live="polite">
+                  Your profile is stored locally in this browser.
+                </p>
+              </article>
 
-        <!-- CONTACT -->
-        <section class="page" id="page-contact">
-          <div class="page-intro"><p class="eyebrow">GET IN TOUCH</p><h1>Contact the Project Team</h1><p class="lead">Send a question, suggestion or project-related message to the Group 06 project workspace.</p></div>
-          <div class="contact-layout"><article class="surface-card contact-info"><span class="contact-symbol">✉</span><h2>We welcome your feedback.</h2><p class="muted">Use the form to submit a message. In this packaged version, messages are saved on the server in the project’s <code>instance/contact_messages.jsonl</code> file.</p><div class="contact-detail"><small>INSTITUTION</small><b>Injibara University</b></div><div class="contact-detail"><small>DEPARTMENT</small><b>Software Engineering</b></div><div class="contact-detail"><small>PROJECT</small><b>Machine Learning · Group 06</b></div></article>
-          <form class="surface-card contact-form" id="contact-form"><h2>Send a message</h2><label>Your name<input name="name" maxlength="100" required placeholder="Full name"></label><label>Email address<input name="email" type="email" maxlength="254" required placeholder="you@example.com"></label><label>Subject<input name="subject" maxlength="160" required placeholder="How can we help?"></label><label>Message<textarea name="message" rows="5" maxlength="5000" required placeholder="Write your message..."></textarea></label><button class="primary-btn" type="submit" id="contact-submit">Send message <span>→</span></button><p class="form-feedback" id="contact-feedback" role="status"></p></form></div>
-        </section>
+              <div class="profile-side-column">
+                <article class="surface-card profile-info-card">
+                  <span class="profile-info-icon">◈</span>
+                  <h3>Workspace Identity</h3>
+                  <p class="muted">
+                    Your display name and photo personalize the DigitLab
+                    workspace interface.
+                  </p>
+                </article>
+                <article class="surface-card profile-info-card">
+                  <span class="profile-info-icon">▣</span>
+                  <h3>Photo Guidelines</h3>
+                  <ul>
+                    <li>JPG, JPEG and PNG formats</li>
+                    <li>Preview your photo before saving</li>
+                    <li>No application-defined MB limit</li>
+                    <li>Storage depends on browser capacity</li>
+                  </ul>
+                </article>
+                <article class="surface-card profile-security-card">
+                  <h3>Local Privacy Notice</h3>
+                  <p class="muted">
+                    This profile is saved on this browser only. It is not a
+                    server account or authentication system. Clearing browser
+                    site data may remove your profile.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
 
-        <!-- DOCS -->
-        <section class="page" id="page-docs">
-          <div class="page-intro"><p class="eyebrow">HELP CENTER</p><h1>Documentation</h1><p class="lead">A practical guide to using the recognition system and understanding its outputs.</p></div>
-          <div class="docs-grid"><article class="surface-card"><span class="doc-number">01</span><h3>Recognize a digit</h3><p>Open Recognition Studio, draw a single digit in the canvas or upload a PNG, JPEG or WebP image, then select Predict digit.</p></article><article class="surface-card"><span class="doc-number">02</span><h3>Understand confidence</h3><p>The confidence value is the model’s predicted probability for its highest-scoring class. It is not a guarantee that the prediction is correct.</p></article><article class="surface-card"><span class="doc-number">03</span><h3>Review probabilities</h3><p>The class probability bars show the model output distribution across all ten digit classes, from 0 to 9.</p></article><article class="surface-card"><span class="doc-number">04</span><h3>Explore evaluation</h3><p>Model Performance shows test-set metrics and charts from the evaluation folder. The reported results are experimental measurements.</p></article><article class="surface-card"><span class="doc-number">05</span><h3>Export history</h3><p>Prediction History is stored in the current browser using local storage. Use Export CSV to download the current history.</p></article><article class="surface-card"><span class="doc-number">06</span><h3>Input guidance</h3><p>Draw one clear digit, keep it near the center and avoid additional marks. Blank or invalid images are rejected by the API.</p></article><article class="surface-card"><span class="doc-number">07</span><h3>Batch recognition</h3><p>Select up to ten PNG, JPEG or WebP images. Each image uses the same model and preprocessing path as single-image prediction.</p></article><article class="surface-card"><span class="doc-number">08</span><h3>Analytics and feedback</h3><p>Analytics summarize browser-local prediction history. Feedback is optional and does not retrain or modify the model.</p></article><article class="surface-card"><span class="doc-number">09</span><h3>Image processing lab</h3><p>Inspect the grayscale source and the final 28×28 model input returned by the production preprocessing pipeline.</p></article></div>
-          <article class="surface-card"><h2>API endpoints</h2><div class="endpoint"><code>GET /health</code><span>Application and model health status</span></div><div class="endpoint"><code>GET /api/model-info</code><span>Model metadata and comparison metrics</span></div><div class="endpoint"><code>POST /predict</code><span>Run digit inference using an image data URL</span></div><div class="endpoint"><code>POST /api/batch-predict</code><span>Predict up to ten images in one request</span></div><div class="endpoint"><code>POST /api/inspect-image</code><span>Inspect grayscale and final model-input previews</span></div><div class="endpoint"><code>POST /api/contact</code><span>Validate and save a project contact message</span></div></article>
-        </section>
+          <!-- HISTORY -->
+          <section class="page" id="page-history">
+            <div class="page-intro">
+              <p class="eyebrow">YOUR RECENT ACTIVITY</p>
+              <h1>Prediction History</h1>
+              <p class="lead">
+                Predictions are stored in this browser. Export your history as a
+                CSV file at any time.
+              </p>
+            </div>
+            <article class="surface-card">
+              <div class="toolbar">
+                <input
+                  id="history-search"
+                  type="search"
+                  placeholder="Search by digit..."
+                />
+                <div>
+                  <button class="secondary-btn" id="export-history">
+                    Export CSV</button
+                  ><button class="secondary-btn danger-btn" id="clear-history">
+                    Clear history
+                  </button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Digit</th>
+                      <th>Confidence</th>
+                      <th>Model</th>
+                      <th>Inference</th>
+                      <th>Date & time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-body">
+                    <tr>
+                      <td colspan="5" class="empty-cell">
+                        No predictions yet. Visit Recognition Studio to get
+                        started.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
 
-        <!-- SETTINGS -->
-        <section class="page" id="page-settings">
-          <div class="page-intro"><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="lead">Adjust the appearance and local application preferences.</p></div>
-          <article class="surface-card settings-card"><div><div><h3>Appearance</h3><p class="muted">Switch between dark and light interface themes.</p></div><button class="secondary-btn" id="settings-theme">Toggle theme</button></div><div><div><h3>Prediction history</h3><p class="muted">History is stored locally in this browser.</p></div><button class="secondary-btn danger-btn" id="settings-clear-history">Clear local history</button></div><div><div><h3>Keyboard shortcuts</h3><p class="muted">Ctrl+Z undo · Ctrl+Y redo · Delete clear · Enter predict</p></div><span class="settings-key">SHORTCUTS</span></div></article>
-        </section>
-      </div>
-      <footer class="footer"><span>© 2026 · DigitLab · Group 06, Injibara University</span><span>Built for Machine Learning education <b>◆</b></span></footer>
-    </main>
-  </div>
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
-</body>
+          <!-- PERFORMANCE -->
+          <section class="page" id="page-performance">
+            <div class="page-intro">
+              <p class="eyebrow">EXPERIMENTAL EVALUATION</p>
+              <h1>Model Performance</h1>
+              <p class="lead">
+                Evaluation results reported by the project on the same held-out
+                MNIST test set of 10,000 images.
+              </p>
+            </div>
+            <div class="metric-grid compact">
+              <article class="metric-card">
+                <span class="metric-label">CNN ACCURACY</span
+                ><strong>99.26<small>%</small></strong>
+                <p>Best test accuracy in this comparison</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">CNN MACRO F1</span
+                ><strong>99.26<small>%</small></strong>
+                <p>Macro-averaged F1 score</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">MISCLASSIFIED</span
+                ><strong>74</strong>
+                <p>Out of 10,000 test images</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">CNN INFERENCE</span
+                ><strong>0.316<small>ms</small></strong>
+                <p>Average per test image</p>
+              </article>
+            </div>
+            <article class="surface-card">
+              <div class="card-heading">
+                <div>
+                  <h2>Algorithm comparison</h2>
+                  <p class="muted">
+                    Values loaded from evaluation/model_comparison.csv.
+                  </p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Model</th>
+                      <th>Accuracy</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1 score</th>
+                      <th>Train time</th>
+                      <th>Inference / image</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for row in comparison_rows %}
+                    <tr>
+                      <td>
+                        <b>{{ row.Short_Name }}</b
+                        ><small class="table-sub">{{ row.Model }}</small>
+                      </td>
+                      <td>{{ "%.2f"|format((row.Accuracy|float)*100) }}%</td>
+                      <td>
+                        {{ "%.2f"|format((row.Precision_Macro|float)*100) }}%
+                      </td>
+                      <td>
+                        {{ "%.2f"|format((row.Recall_Macro|float)*100) }}%
+                      </td>
+                      <td>{{ "%.2f"|format((row.F1_Macro|float)*100) }}%</td>
+                      <td>{{ "%.2f"|format(row.Training_Time_s|float) }} s</td>
+                      <td>
+                        {{ "%.4f"|format(row.Inference_Time_ms_per_img|float) }}
+                        ms
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <div class="visual-grid">
+              <article class="surface-card">
+                <h3>Model comparison</h3>
+                <img
+                  class="research-image"
+                  src="/media/evaluation/plots/model_comparison.png"
+                  alt="Model comparison evaluation chart"
+                  onerror="this.style.display = 'none'"
+                />
+              </article>
+              <article class="surface-card">
+                <h3>CNN training curves</h3>
+                <img
+                  class="research-image"
+                  src="/media/evaluation/plots/cnn_training_curves.png"
+                  alt="CNN training and validation curves"
+                  onerror="this.style.display = 'none'"
+                />
+              </article>
+              <article class="surface-card">
+                <h3>CNN confusion matrix</h3>
+                <img
+                  class="research-image"
+                  src="/media/evaluation/confusion_matrices/cnn_confusion_matrix.png"
+                  alt="CNN confusion matrix"
+                  onerror="this.style.display = 'none'"
+                />
+              </article>
+              <article class="surface-card">
+                <h3>Misclassified examples</h3>
+                <img
+                  class="research-image"
+                  src="/media/evaluation/plots/best_model_errors.png"
+                  alt="Examples of model errors"
+                  onerror="this.style.display = 'none'"
+                />
+              </article>
+            </div>
+            <p class="note">
+              Reported measurements are reproduced from the supplied project
+              artifacts. Runtime can vary with hardware and software
+              environment.
+            </p>
+          </section>
+
+          <!-- DATASET -->
+          <section class="page" id="page-dataset">
+            <div class="page-intro">
+              <p class="eyebrow">DATA EXPLORATION</p>
+              <h1>Dataset Explorer</h1>
+              <p class="lead">
+                The project uses the official MNIST handwritten digit database.
+              </p>
+            </div>
+            <div class="metric-grid compact">
+              <article class="metric-card">
+                <span class="metric-label">TOTAL IMAGES</span
+                ><strong>70,000</strong>
+                <p>60,000 training + 10,000 test</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">TRAINING SPLIT</span
+                ><strong>54,000</strong>
+                <p>Training examples used by models</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">VALIDATION</span
+                ><strong>6,000</strong>
+                <p>Stratified validation split</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">IMAGE FORMAT</span
+                ><strong>28×28</strong>
+                <p>Grayscale · 10 classes</p>
+              </article>
+            </div>
+            <div class="visual-grid">
+              <article class="surface-card">
+                <h3>Sample handwritten digits</h3>
+                <img
+                  class="research-image"
+                  src="/media/evaluation/plots/sample_digits.png"
+                  alt="MNIST digit samples"
+                />
+              </article>
+              <article class="surface-card">
+                <h3>Class distribution</h3>
+                <img
+                  class="research-image"
+                  src="/media/evaluation/plots/class_distribution.png"
+                  alt="MNIST class distribution"
+                />
+              </article>
+            </div>
+            <article class="surface-card">
+              <h2>Preprocessing workflow</h2>
+              <div class="pipeline">
+                <div>
+                  <b>01</b><strong>Grayscale</strong
+                  ><small>Convert image to one channel.</small>
+                </div>
+                <i>→</i>
+                <div>
+                  <b>02</b><strong>Threshold</strong
+                  ><small>Remove faint background noise.</small>
+                </div>
+                <i>→</i>
+                <div>
+                  <b>03</b><strong>Crop & resize</strong
+                  ><small>Fit digit inside a 20×20 box.</small>
+                </div>
+                <i>→</i>
+                <div>
+                  <b>04</b><strong>Center</strong
+                  ><small>Align by center of mass.</small>
+                </div>
+                <i>→</i>
+                <div>
+                  <b>05</b><strong>Normalize</strong
+                  ><small>Scale pixels to 0–1.</small>
+                </div>
+              </div>
+            </article>
+            <p class="note">
+              Dataset source: LeCun, Y., Cortes, C., & Burges, C. (1998), The
+              MNIST Database of Handwritten Digits.
+            </p>
+          </section>
+
+          <!-- ABOUT -->
+          <section class="page" id="page-about">
+            <div class="page-intro">
+              <p class="eyebrow">THE RESEARCH</p>
+              <h1>About the Project</h1>
+              <p class="lead">
+                An end-to-end study of classical machine learning and deep
+                learning methods for handwritten digit recognition.
+              </p>
+            </div>
+            <article class="surface-card about-hero">
+              <span class="overline">INJIBARA UNIVERSITY · GROUP 06</span>
+              <h2>From pixels to predictions.</h2>
+              <p>
+                This project explores how machine learning algorithms can
+                classify handwritten digits and how an evaluated model can be
+                integrated into an interactive web application.
+              </p>
+            </article>
+            <div class="two-column">
+              <article class="surface-card">
+                <h2>Project details</h2>
+                <dl class="details-list">
+                  <div>
+                    <dt>Institution</dt>
+                    <dd>Injibara University</dd>
+                  </div>
+                  <div>
+                    <dt>College</dt>
+                    <dd>College of Engineering and Technology</dd>
+                  </div>
+                  <div>
+                    <dt>Department</dt>
+                    <dd>Software Engineering</dd>
+                  </div>
+                  <div>
+                    <dt>Course</dt>
+                    <dd>Machine Learning</dd>
+                  </div>
+                  <div>
+                    <dt>Instructor</dt>
+                    <dd>Wanos Guade Wolle</dd>
+                  </div>
+                  <div>
+                    <dt>Group</dt>
+                    <dd>Group 06 · 7 members</dd>
+                  </div>
+                  <div>
+                    <dt>Dataset</dt>
+                    <dd>Official MNIST database</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="surface-card">
+                <h2>Objectives</h2>
+                <ul class="clean-list">
+                  <li>Explore and preprocess the MNIST dataset.</li>
+                  <li>Implement KNN and SVM classical learning methods.</li>
+                  <li>Train ANN and CNN deep learning architectures.</li>
+                  <li>Evaluate all models on a shared held-out test set.</li>
+                  <li>Deploy the selected model in a Flask web application.</li>
+                </ul>
+              </article>
+            </div>
+            <article class="surface-card about-tech-section">
+              <div class="about-section-heading">
+                <div>
+                  <span class="overline">POWERED BY MODERN TECHNOLOGY</span>
+                  <h2>Technology Stack</h2>
+                  <p class="muted">
+                    The tools and frameworks behind the DigitLab AI recognition
+                    platform.
+                  </p>
+                </div>
+                <span class="about-stack-count">10 TECHNOLOGIES</span>
+              </div>
+              <div class="about-tech-grid">
+                <div class="about-tech-card">
+                  <span class="about-tech-icon python-icon">Py</span>
+                  <h3>Python</h3>
+                  <p>
+                    Core programming language for machine learning and backend
+                    development.
+                  </p>
+                  <span class="about-tech-category">PROGRAMMING</span>
+                </div>
+                <div class="about-tech-card">
+                  <span class="about-tech-icon tensorflow-icon">TF</span>
+                  <h3>TensorFlow / Keras</h3>
+                  <p>
+                    Deep learning framework for building and running neural
+                    networks.
+                  </p>
+                  <span class="about-tech-category">DEEP LEARNING</span>
+                </div>
+                <div class="about-tech-card">
+                  <span class="about-tech-icon sklearn-icon">Sk</span>
+                  <h3>Scikit-learn</h3>
+                  <p>
+                    Classical machine learning algorithms and model evaluation.
+                  </p>
+                  <span class="about-tech-category">MACHINE LEARNING</span>
+                </div>
+                <div class="about-tech-card">
+                  <span class="about-tech-icon flask-icon">Fl</span>
+                  <h3>Flask</h3>
+                  <p>
+                    Lightweight Python web framework powering the application
+                    API.
+                  </p>
+                  <span class="about-tech-category">BACKEND</span>
+                </div>
+                <div class="about-tech-card">
+                  <span class="about-tech-icon numpy-icon">Np</span>
+                  <h3>NumPy</h3>
+                  <p>Numerical computing and efficient array operations.</p>
+                  <span class="about-tech-category">DATA COMPUTING</span>
+                </div>
+                <div class="about-tech-card">
+                  <span class="about-tech-icon pandas-icon">Pd</span>
+                  <h3>Pandas</h3>
+                  <p>
+                    Data organization, analysis and experimental result
+                    handling.
+                  </p>
+                  <span class="about-tech-category">DATA ANALYSIS</span>
+                </div>
+                <div class="about-tech-card">
+                  <span class="about-tech-icon html-icon">5</span>
+                  <h3>HTML5 Canvas</h3>
+                  <p>
+                    Interactive drawing surface for handwritten digit input.
+                  </p>
+                  <span class="about-tech-category">FRONTEND</span>
+                </div>
+                <div class="about-tech-card">
+                  <span class="about-tech-icon css-icon">CSS</span>
+                  <h3>CSS3</h3>
+                  <p>
+                    Responsive layouts, visual styling and interactive
+                    animations.
+                  </p>
+                  <span class="about-tech-category">FRONTEND</span>
+                </div>
+                <div class="about-tech-card">
+                  <span class="about-tech-icon js-icon">JS</span>
+                  <h3>JavaScript</h3>
+                  <p>
+                    Client-side interactions, drawing tools and API
+                    communication.
+                  </p>
+                  <span class="about-tech-category">FRONTEND</span>
+                </div>
+                <div class="about-tech-card">
+                  <span class="about-tech-icon mnist-icon">28</span>
+                  <h3>MNIST Dataset</h3>
+                  <p>
+                    Handwritten digit image dataset containing ten digit
+                    classes.
+                  </p>
+                  <span class="about-tech-category">DATASET</span>
+                </div>
+              </div>
+            </article>
+            <article class="surface-card">
+              <h2>Methodology</h2>
+              <p class="muted">
+                The project follows a workflow of dataset inspection,
+                preprocessing, model development, validation, held-out testing,
+                comparative evaluation, model serialization and web deployment.
+                The report describes a stratified 54,000 / 6,000
+                training-validation split and an untouched 10,000-image test
+                set.
+              </p>
+            </article>
+          </section>
+
+          <!-- CONTACT -->
+          <section class="page" id="page-contact">
+            <div class="page-intro">
+              <p class="eyebrow">GET IN TOUCH</p>
+              <h1>Contact the Project Team</h1>
+              <p class="lead">
+                Send a question, suggestion or project-related message to the
+                Group 06 project workspace.
+              </p>
+            </div>
+            <div class="contact-layout">
+              <article class="surface-card contact-info">
+                <span class="contact-symbol">✉</span>
+                <h2>We welcome your feedback.</h2>
+                <p class="muted">
+                  Use the form to submit a message. In this packaged version,
+                  messages are saved on the server in the project’s
+                  <code>instance/contact_messages.jsonl</code> file.
+                </p>
+                <div class="contact-detail">
+                  <small>INSTITUTION</small><b>Injibara University</b>
+                </div>
+                <div class="contact-detail">
+                  <small>DEPARTMENT</small><b>Software Engineering</b>
+                </div>
+                <div class="contact-detail">
+                  <small>PROJECT</small><b>Machine Learning · Group 06</b>
+                </div>
+              </article>
+              <form class="surface-card contact-form" id="contact-form">
+                <h2>Send a message</h2>
+                <label
+                  >Your name<input
+                    name="name"
+                    maxlength="100"
+                    required
+                    placeholder="Full name" /></label
+                ><label
+                  >Email address<input
+                    name="email"
+                    type="email"
+                    maxlength="254"
+                    required
+                    placeholder="you@example.com" /></label
+                ><label
+                  >Subject<input
+                    name="subject"
+                    maxlength="160"
+                    required
+                    placeholder="How can we help?" /></label
+                ><label
+                  >Message<textarea
+                    name="message"
+                    rows="5"
+                    maxlength="5000"
+                    required
+                    placeholder="Write your message..."
+                  ></textarea></label
+                ><button class="primary-btn" type="submit" id="contact-submit">
+                  Send message <span>→</span>
+                </button>
+                <p
+                  class="form-feedback"
+                  id="contact-feedback"
+                  role="status"
+                ></p>
+              </form>
+            </div>
+          </section>
+
+          <!-- DOCS -->
+          <section class="page" id="page-docs">
+            <div class="page-intro">
+              <p class="eyebrow">HELP CENTER</p>
+              <h1>Documentation</h1>
+              <p class="lead">
+                A practical guide to using the recognition system and
+                understanding its outputs.
+              </p>
+            </div>
+            <div class="docs-grid">
+              <article class="surface-card">
+                <span class="doc-number">01</span>
+                <h3>Recognize a digit</h3>
+                <p>
+                  Open Recognition Studio, draw a single digit in the canvas or
+                  upload a PNG, JPEG or WebP image, then select Predict digit.
+                </p>
+              </article>
+              <article class="surface-card">
+                <span class="doc-number">02</span>
+                <h3>Understand confidence</h3>
+                <p>
+                  The confidence value is the model’s predicted probability for
+                  its highest-scoring class. It is not a guarantee that the
+                  prediction is correct.
+                </p>
+              </article>
+              <article class="surface-card">
+                <span class="doc-number">03</span>
+                <h3>Review probabilities</h3>
+                <p>
+                  The class probability bars show the model output distribution
+                  across all ten digit classes, from 0 to 9.
+                </p>
+              </article>
+              <article class="surface-card">
+                <span class="doc-number">04</span>
+                <h3>Explore evaluation</h3>
+                <p>
+                  Model Performance shows test-set metrics and charts from the
+                  evaluation folder. The reported results are experimental
+                  measurements.
+                </p>
+              </article>
+              <article class="surface-card">
+                <span class="doc-number">05</span>
+                <h3>Export history</h3>
+                <p>
+                  Prediction History is stored in the current browser using
+                  local storage. Use Export CSV to download the current history.
+                </p>
+              </article>
+              <article class="surface-card">
+                <span class="doc-number">06</span>
+                <h3>Input guidance</h3>
+                <p>
+                  Draw one clear digit, keep it near the center and avoid
+                  additional marks. Blank or invalid images are rejected by the
+                  API.
+                </p>
+              </article>
+              <article class="surface-card">
+                <span class="doc-number">07</span>
+                <h3>Batch recognition</h3>
+                <p>
+                  Select up to ten PNG, JPEG or WebP images. Each image uses the
+                  same model and preprocessing path as single-image prediction.
+                </p>
+              </article>
+              <article class="surface-card">
+                <span class="doc-number">08</span>
+                <h3>Analytics and feedback</h3>
+                <p>
+                  Analytics summarize browser-local prediction history. Feedback
+                  is optional and does not retrain or modify the model.
+                </p>
+              </article>
+              <article class="surface-card">
+                <span class="doc-number">09</span>
+                <h3>Image processing lab</h3>
+                <p>
+                  Inspect the grayscale source and the final 28×28 model input
+                  returned by the production preprocessing pipeline.
+                </p>
+              </article>
+            </div>
+            <article class="surface-card">
+              <h2>API endpoints</h2>
+              <div class="endpoint">
+                <code>GET /health</code
+                ><span>Application and model health status</span>
+              </div>
+              <div class="endpoint">
+                <code>GET /api/model-info</code
+                ><span>Model metadata and comparison metrics</span>
+              </div>
+              <div class="endpoint">
+                <code>POST /predict</code
+                ><span>Run digit inference using an image data URL</span>
+              </div>
+              <div class="endpoint">
+                <code>POST /api/batch-predict</code
+                ><span>Predict up to ten images in one request</span>
+              </div>
+              <div class="endpoint">
+                <code>POST /api/inspect-image</code
+                ><span>Inspect grayscale and final model-input previews</span>
+              </div>
+              <div class="endpoint">
+                <code>POST /api/contact</code
+                ><span>Validate and save a project contact message</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- SETTINGS -->
+          <section class="page" id="page-settings">
+            <div class="page-intro">
+              <p class="eyebrow">PREFERENCES</p>
+              <h1>Settings</h1>
+              <p class="lead">
+                Adjust the appearance and local application preferences.
+              </p>
+            </div>
+            <article class="surface-card settings-card">
+              <div>
+                <div>
+                  <h3>Appearance</h3>
+                  <p class="muted">
+                    Switch between dark and light interface themes.
+                  </p>
+                </div>
+                <button class="secondary-btn" id="settings-theme">
+                  Toggle theme
+                </button>
+              </div>
+              <div>
+                <div>
+                  <h3>Prediction history</h3>
+                  <p class="muted">
+                    History is stored locally in this browser.
+                  </p>
+                </div>
+                <button
+                  class="secondary-btn danger-btn"
+                  id="settings-clear-history"
+                >
+                  Clear local history
+                </button>
+              </div>
+              <div>
+                <div>
+                  <h3>Keyboard shortcuts</h3>
+                  <p class="muted">
+                    Ctrl+Z undo · Ctrl+Y redo · Delete clear · Enter predict
+                  </p>
+                </div>
+                <span class="settings-key">SHORTCUTS</span>
+              </div>
+            </article>
+          </section>
+        </div>
+        <footer class="footer">
+          <span>© 2026 · DigitLab · Group 06, Injibara University</span
+          ><span>Built for Machine Learning education <b>◆</b></span>
+        </footer>
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
 </html>

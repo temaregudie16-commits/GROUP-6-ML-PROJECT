@@ -15,15 +15,47 @@
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
-Group 06 developed an interactive handwritten digit recognition system using Machine Learning and Deep Learning techniques.
+**DigitLab - Handwritten Digit Recognition System** is a web-based Machine Learning and Deep Learning project developed by Group 06 of the Software Engineering Department at Injibara University.
 
-The application allows users to draw handwritten digits on a digital canvas and receive predictions from a trained Convolutional Neural Network (CNN).
+The project explores how intelligent systems recognize handwritten numerical characters using image processing, feature learning, and classification algorithms.
 
-The project uses the official MNIST handwritten digit dataset, containing grayscale images of digits from 0 to 9.
+### Project Objective
 
-**Our best-performing model is a CNN with 99.26% test accuracy.**
+To design, implement, train, and evaluate Machine Learning models capable of recognizing handwritten digits from 0 to 9 using the MNIST dataset.
+
+### How It Works
+
+1. **Input:** A user draws a digit using the interactive web canvas.
+2. **Preprocessing:** The application converts the drawing into a normalized 28 x 28 grayscale image.
+3. **Prediction:** The trained CNN model analyzes the processed image.
+4. **Output:** The application displays the predicted digit and confidence score.
+
+### Project Highlights
+
+- **99.26% test accuracy** achieved by our best-performing CNN model.
+- Four classification models implemented and evaluated.
+- 70,000 MNIST images across training, validation, and testing.
+- Interactive Flask-based web application.
+- Image preprocessing and prediction confidence visualization.
+- Evaluation reports, confusion matrices, and performance charts.
+
+### Academic Information
+
+| Item | Description |
+|---|---|
+| University | Injibara University |
+| College | College of Engineering and Technology |
+| Department | Software Engineering |
+| Course | Machine Learning |
+| Project Group | Group 06 |
+| Instructor | Wanos Guade Wolle |
+| Dataset | MNIST Handwritten Digits |
+
+**This project demonstrates the practical application of Machine Learning and Deep Learning concepts in building an interactive image classification system.**
+
+---
 
 ## 🖥️ Application Screenshots
 
@@ -196,6 +228,24 @@ python app/app.py
 Follow the local address displayed in your terminal to open the application in your browser.
 
 > The trained model is included in `model/best_model.keras`. The application also requires the accompanying model metadata file.
+
+## Group 06 Contributors
+
+The following students contributed to the development of the DigitLab Handwritten Digit Recognition System at Injibara University.
+
+| No. | Contributor Name | Student ID | Contribution |
+|---:|---|---|---|
+| 1 | Haymanote Ebabu | 1500893 | Machine Learning project development |
+| 2 | Hiwet Meseret | 1601331 | Machine Learning project development |
+| 3 | Temare Gudie | 1601626 | Machine Learning project development |
+| 4 | Solomon Mekuria | 1601600 | Machine Learning project development |
+| 5 | Esmael Geremew | 1601884 | Machine Learning project development |
+| 6 | Tesfahun Abebe | 1601639 | Machine Learning project development |
+| 7 | Yikeber Biresaw | 1601788 | Machine Learning project development |
+
+All members participated as contributors to Group 06's academic Machine Learning project.
+
+---
 
 ## 📂 Project Structure
 
