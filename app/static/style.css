@@ -1168,3 +1168,117 @@ body,
   line-height: 1.6;
   padding: 12px 8px 4px;
 }
+
+/* =========================================================
+   DIGITLAB SIDEBAR SCROLL FIX — DESKTOP & MOBILE
+   ========================================================= */
+
+.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .brand {
+  flex-shrink: 0;
+}
+
+.sidebar .side-caption {
+  flex-shrink: 0;
+}
+
+.sidebar .side-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #426da5 transparent;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sidebar .side-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar .side-nav::-webkit-scrollbar-thumb {
+  background: #426da5;
+  border-radius: 10px;
+}
+
+.sidebar .sidebar-bottom {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* Mobile sidebar scrolling */
+@media (max-width: 780px) {
+  .sidebar {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .sidebar .side-nav {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* =========================================================
+   FINAL DIGITLAB SIDEBAR SCROLL FIX
+   Scroll the entire sidebar, including captions and footer.
+   ========================================================= */
+
+.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: flex;
+  flex-direction: column;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #426da5 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #426da5;
+  border-radius: 10px;
+}
+
+.sidebar .brand {
+  flex-shrink: 0;
+}
+
+.sidebar .side-caption {
+  flex-shrink: 0;
+}
+
+.sidebar .side-nav {
+  flex: 0 0 auto !important;
+  min-height: auto !important;
+  overflow: visible !important;
+}
+
+.sidebar .sidebar-bottom {
+  flex-shrink: 0;
+  margin-top: 14px !important;
+}
+
+@media (max-width: 780px) {
+  .sidebar {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto !important;
+  }
+}
