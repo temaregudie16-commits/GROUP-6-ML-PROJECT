@@ -541,6 +541,7 @@
     if (!file) return;
 
     const supportedTypes = ["image/jpeg", "image/png"];
+    const maxFileSize = 5 * 1024 * 1024;
 
     if (!supportedTypes.includes(file.type)) {
       showBanner("error", "Please select a JPG, JPEG or PNG image.");
@@ -548,23 +549,16 @@
       return;
     }
 
+    if (file.size > maxFileSize) {
+      showBanner("error", "Profile photo must be 5 MB or smaller.");
+      event.target.value = "";
+      return;
+    }
+
     profilePhotoBlob = file;
     profilePhotoRemoveRequested = false;
 
-    const previewUrl = URL.createObjectURL(file);
-    const preview = $("profile-photo-preview");
-
-    if (preview) {
-      preview.replaceChildren();
-      const image = document.createElement("img");
-      image.src = previewUrl;
-      image.alt = "Selected profile photo preview";
-      image.style.width = "100%";
-      image.style.height = "100%";
-      image.style.objectFit = "cover";
-      image.style.borderRadius = "inherit";
-      preview.appendChild(image);
-    }
+    renderProfilePhoto(file, $("profile-name").value.trim());
 
     $("profile-status").textContent =
       "Photo preview ready. Select Save Profile Changes to store it.";
@@ -578,6 +572,7 @@
     if (input) input.value = "";
 
     renderProfilePhoto(null, $("profile-name").value.trim());
+
     $("profile-status").textContent =
       "Photo removal selected. Save your profile to confirm.";
   });
